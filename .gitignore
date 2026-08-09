@@ -1,2 +1,7 @@
 .env
 debriefs/
+
+# Editor state is personal; shared project config is not.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
