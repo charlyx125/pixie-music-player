@@ -6,9 +6,9 @@
 
 The eval (Slice 6) runs the **same fixed vibe set twice**:
 
-| Arm | What Claude gets |
-|---|---|
-| RAG **on** | the vibe **+** retrieved songs from the pool |
+| Arm         | What Claude gets                             |
+| ----------- | -------------------------------------------- |
+| RAG **on**  | the vibe **+** retrieved songs from the pool |
 | RAG **off** | the vibe only — Claude generates from memory |
 
 Both arms report pass rate and unique-song count. The vibe set must be
@@ -16,7 +16,7 @@ identical across arms or the comparison means nothing.
 
 ## Why
 
-A lone pass rate is uninterpretable. *"82% of suggestions were real"* — 82%
+A lone pass rate is uninterpretable. _"82% of suggestions were real"_ — 82%
 against what? The off arm is the control, and it turns a number into a claim:
 
 ```

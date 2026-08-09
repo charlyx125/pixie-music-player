@@ -1,6 +1,6 @@
 # Pixie — Project Plan
 
-A cute AI music-mascot side project: gesture-driven cassette picker, LLM-powered vibe interpretation, Spotify playback. Built to be fun *and* to demonstrate real agentic-reliability engineering (not a thin LLM wrapper) — now extended with retrieval-augmented generation and a lightweight eval harness.
+A cute AI music-mascot side project: gesture-driven cassette picker, LLM-powered vibe interpretation, Spotify playback. Built to be fun _and_ to demonstrate real agentic-reliability engineering (not a thin LLM wrapper) — now extended with retrieval-augmented generation and a lightweight eval harness.
 
 ---
 
@@ -19,18 +19,18 @@ A cute AI music-mascot side project: gesture-driven cassette picker, LLM-powered
 
 ## 2. Tech pieces
 
-| Piece | Tool | Notes |
-|---|---|---|
-| Wake / open | iOS Shortcut or tap-to-open button | True custom Siri response inside a web app needs native dev — out of scope |
-| Gesture control | MediaPipe Hands (browser, webcam) | v2 — detects grab/swipe gestures |
-| **Retrieval (RAG)** | **Local tagged fallback pool (~15-20 songs, v1)** | **See §3a. Retrieval source doubles as the v1 fallback pool — no separate dataset** |
-| Vibe reasoning | Claude API (tool use / function calling) | Suggests/refines candidates from retrieved context, not blind generation |
-| Song lookup | Spotify Search API | Verifies Claude's suggestions actually exist |
-| "Top 5" list | Spotify Get Playlist endpoint, pointed at an official curated playlist (e.g. Today's Top Hits ID) | Spotify's own top-tracks/recommendations/new-releases endpoints are dead for new apps (deprecated Nov 2024, further cut Feb 2026) |
-| Playback | Spotify Web Playback SDK | Requires user's own Spotify Premium login (OAuth) |
-| Playback confirmation | SDK `player_state_changed` event | Push-based — don't poll; treat as the "did it actually start" signal |
-| Auth | Standard OAuth, `.env` for keys | Anyone forking the project uses their own Spotify + Claude keys |
-| **Eval harness** | **Manual script, fixed test set (v1)** | **See §3c. Automated regression on every prompt change is v2, not v1** |
+| Piece                 | Tool                                                                                              | Notes                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Wake / open           | iOS Shortcut or tap-to-open button                                                                | True custom Siri response inside a web app needs native dev — out of scope                                                        |
+| Gesture control       | MediaPipe Hands (browser, webcam)                                                                 | v2 — detects grab/swipe gestures                                                                                                  |
+| **Retrieval (RAG)**   | **Local tagged fallback pool (~15-20 songs, v1)**                                                 | **See §3a. Retrieval source doubles as the v1 fallback pool — no separate dataset**                                               |
+| Vibe reasoning        | Claude API (tool use / function calling)                                                          | Suggests/refines candidates from retrieved context, not blind generation                                                          |
+| Song lookup           | Spotify Search API                                                                                | Verifies Claude's suggestions actually exist                                                                                      |
+| "Top 5" list          | Spotify Get Playlist endpoint, pointed at an official curated playlist (e.g. Today's Top Hits ID) | Spotify's own top-tracks/recommendations/new-releases endpoints are dead for new apps (deprecated Nov 2024, further cut Feb 2026) |
+| Playback              | Spotify Web Playback SDK                                                                          | Requires user's own Spotify Premium login (OAuth)                                                                                 |
+| Playback confirmation | SDK `player_state_changed` event                                                                  | Push-based — don't poll; treat as the "did it actually start" signal                                                              |
+| Auth                  | Standard OAuth, `.env` for keys                                                                   | Anyone forking the project uses their own Spotify + Claude keys                                                                   |
+| **Eval harness**      | **Manual script, fixed test set (v1)**                                                            | **See §3c. Automated regression on every prompt change is v2, not v1**                                                            |
 
 ---
 
@@ -73,7 +73,7 @@ flowchart TD
 
 ### 3a. Retrieval (RAG) design — v1
 
-**Why this counts as real RAG, not just verification:** the existing reliability layer (Search API check) verifies output *after* generation. Retrieval grounds the model *before* generation — Claude picks from a real, known-good candidate set rather than generating blind from training data, which should reduce hallucination rate at the source.
+**Why this counts as real RAG, not just verification:** the existing reliability layer (Search API check) verifies output _after_ generation. Retrieval grounds the model _before_ generation — Claude picks from a real, known-good candidate set rather than generating blind from training data, which should reduce hallucination rate at the source.
 
 - **Source (v1):** the same ~15-20 song fallback pool already scoped for v1, tagged by vibe/genre/mood. No new dataset — the pool does double duty as both fallback and retrieval source.
 - **Retrieval step:** given a vibe description, do a simple tag/keyword match against the pool (no vector embeddings needed at this scale — that's v2+ territory if the pool grows to hundreds/thousands of songs).
@@ -101,6 +101,7 @@ flowchart TD
 ## 4. v1 / v2 scope boundary
 
 **v1 (build first — smaller, fully complete slice):**
+
 - Tap/click cassette selection (no gesture control)
 - ~15-20 song fallback pool, tagged by vibe — doubles as retrieval source
 - RAG retrieval step wired into the prompt (§3a)
@@ -109,6 +110,7 @@ flowchart TD
 - Manual eval script against fixed test set (§3c)
 
 **v2 (defer, do not build yet):**
+
 - MediaPipe hand-gesture control
 - Expand fallback/retrieval pool to ~100 songs (consider embeddings-based retrieval if tag-matching stops scaling)
 - Pixie animations

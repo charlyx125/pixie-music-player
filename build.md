@@ -1,14 +1,14 @@
 # build.md — Pixie build steps
 
-Companion to `plan.md`. **plan.md is the source of truth for *what* Pixie is
-and every reliability decision. This file is *what order we build it in*, and
+Companion to `plan.md`. **plan.md is the source of truth for _what_ Pixie is
+and every reliability decision. This file is _what order we build it in_, and
 what counts as done for each step.** Settled choices with a rejected
 alternative live in [`decisions/`](decisions/).
 
 ## How to use this file
 
-- One slice at a time, in order. Each has a **Done when** line requiring *real
-  evidence* — a logged API response, an actual event, an actual played track.
+- One slice at a time, in order. Each has a **Done when** line requiring _real
+  evidence_ — a logged API response, an actual event, an actual played track.
   "It compiles" is not done.
 - Don't start the next slice until the current one's evidence exists.
 - Every assumption, deferred call, and known gap goes in **§3** — including
@@ -16,7 +16,7 @@ alternative live in [`decisions/`](decisions/).
 
 ## Build order
 
-Prove each external dependency works *standalone* first, then join.
+Prove each external dependency works _standalone_ first, then join.
 
 ```
 1. Spotify  ─┐
@@ -28,8 +28,8 @@ Slices 1–3 don't depend on each other and can be built in any order. 4–5 are
 the joins.
 
 **Why:** each external piece can fail for reasons we don't control. Finding
-that out while it's isolated tells you *which* piece broke; finding out during
-integration doesn't. *Rejected:* reasoning-first with playback last — faster
+that out while it's isolated tells you _which_ piece broke; finding out during
+integration doesn't. _Rejected:_ reasoning-first with playback last — faster
 feedback and an earlier eval number, but it defers the environmental unknowns
 to the end, which is the opposite of de-risking.
 
@@ -46,7 +46,7 @@ in the browser — see [decisions/0001](decisions/0001-stack.md).
 with a missing one.
 
 - `.gitignore` covering `.env` (done).
-- `.env.example` with key *names* only, no values.
+- `.env.example` with key _names_ only, no values.
 - Config loader that reads keys once and throws a named error listing which key
   is missing. Never logs a value.
 
@@ -62,7 +62,7 @@ Two capabilities, one dependency. Nothing here knows Claude exists.
 
 **1a — Search: "does this song exist?"**
 
-- Client-credentials auth. Proactive token refresh *before* expiry, not
+- Client-credentials auth. Proactive token refresh _before_ expiry, not
   refresh-on-401.
 - 429 backoff honouring Spotify's `Retry-After`. No self-imposed request
   ceiling — retries are capped, throughput isn't.
@@ -70,9 +70,9 @@ Two capabilities, one dependency. Nothing here knows Claude exists.
   `not_found` must be a positively confirmed empty result set — never inferred
   from a timeout or an exception.
 
-*Done when:* logged real responses for (a) a track that exists, (b) a
+_Done when:_ logged real responses for (a) a track that exists, (b) a
 plausible-but-nonexistent track, (c) a forced network failure — producing three
-*different* structured results, not two.
+_different_ structured results, not two.
 
 **1b — Playback: play a hardcoded song and prove it started.**
 
@@ -85,7 +85,7 @@ plausible-but-nonexistent track, (c) a forced network failure — producing thre
   ([decisions/0003](decisions/0003-playback-timeout-measured.md)). Provisional
   5000 ms until then.
 
-*Done when:* a real track plays through the speakers, with the
+_Done when:_ a real track plays through the speakers, with the
 `player_state_changed` payload **and** the poll result both logged; and a
 forced timeout shows the loud-failure path.
 
@@ -114,7 +114,7 @@ No network at all. Pure data and a filter.
 
 - **Pool:** ~15–20 songs, typed, each with `title`, `artist`, `tags[]`. Shape
   check runs on load. This one dataset does double duty: retrieval source
-  (plan.md §3a) *and* fallback backstop (§3b).
+  (plan.md §3a) _and_ fallback backstop (§3b).
 - **Retrieval:** `retrieve(vibe)` returns the matching subset by tag/keyword
   match. No embeddings — that's v2.
 - An empty retrieval result is a **valid, positively-returned result**, not an
@@ -132,14 +132,14 @@ vibe returns an explicit empty list.
 The reliability core. Nothing reaches the user unverified.
 
 - Vibe → retrieval (3) → Claude prompt with the retrieved songs as grounding
-  context: *"here are songs tagged as matching this vibe: [list] — pick or
-  refine from these, or explain if none fit."* The pool is a floor, not a
+  context: _"here are songs tagged as matching this vibe: [list] — pick or
+  refine from these, or explain if none fit."_ The pool is a floor, not a
   ceiling ([decisions/0004](decisions/0004-pool-is-a-floor.md)).
 - Each suggestion verified against Search (1a), **in parallel**, one result
   slot each (see OPEN-3).
 - **Three-way retry split, max 2 retries per slot:**
   - **Hallucination** (Search says it doesn't exist) → feed back to Claude, ask
-    for another from the shortlist.
+    for another from the retrieved songs.
   - **Transient** (network blip / timeout / 5xx) → retry the same request.
   - **Refusal / gibberish** → do **not** retry blind; surface a follow-up
     question to the user.
@@ -160,7 +160,7 @@ fallback pulled only post-exhaustion.
 The smallest thing a user can actually tap.
 
 - Fetch the curated top-hits playlist, show 5 cassettes (see RISK-1 — confirm
-  the endpoint is reachable *before* building on it).
+  the endpoint is reachable _before_ building on it).
 - Vibe input box → Slice 4, showing a "verifying…" state per slot.
 - Tap/click a cassette → Slice 1b playback.
 - Text + one static image. **No animation, no gestures** (both v2).
@@ -172,7 +172,7 @@ results in an actually-playing track confirmed by both sources.
 
 ### Slice 6 — Eval script (manual run)
 
-**Goal:** confirm shortlist grounding actually reduces bad suggestions.
+**Goal:** confirm RAG grounding actually reduces bad suggestions.
 
 - Fixed set of ~15–20 vibe descriptions, mix of clear and ambiguous.
 - Run the set **twice** — RAG on and RAG off
@@ -184,7 +184,7 @@ results in an actually-playing track confirmed by both sources.
   - **Pass rate** — how many suggestions are real songs. Catches hallucination.
   - **Unique-song count** — distinct songs across all suggestions. Catches
     Claude reciting the pool instead of reaching past it.
-- Quality — *do these songs actually suit the vibe?* — stays a human read. No
+- Quality — _do these songs actually suit the vibe?_ — stays a human read. No
   counter answers it. (LLM-as-judge would, but it's v2 and needs its own
   validation.)
 - **Manual run only.** Automated regression is v2.
@@ -205,7 +205,7 @@ reaching for one of these, that's scope creep — stop and flag it.
 - Pixie animations
 - iOS Shortcut / Siri wake integration
 - Automated regression running of the eval script on every prompt change
-- LLM-as-judge scoring for suggestion *quality* (needs the judge validated
+- LLM-as-judge scoring for suggestion _quality_ (needs the judge validated
   against Joyce's own read before its scores mean anything)
 
 Canonical v1/v2 split lives in [plan.md §4](plan.md). This is a working copy —
@@ -221,24 +221,25 @@ if they diverge, plan.md wins.
 ### Open
 
 - **OPEN-1 — "Whose problem is it?" has no runtime rule.** plan.md §3 branches
-  on *user's vague ask* vs *Claude suggested something unfindable*, but never
+  on _user's vague ask_ vs _Claude suggested something unfindable_, but never
   says how the code tells them apart. **Blocks Slice 4.**
 - **OPEN-2 — Which curated playlist ID.** **Blocks Slice 5.** See RISK-1.
 - **OPEN-3 — plan.md and the build disagree on verification.** We're building
   parallel verification (per Joyce's v1 scope); [plan.md §3](plan.md) flowchart
-  still reads *"one at a time."* plan.md is the source of truth, so either that
+  still reads _"one at a time."_ plan.md is the source of truth, so either that
   line gets updated or the build changes. Not urgent, but it can't quietly
   settle itself.
+
 ### Risks
 
 - **RISK-1 — The curated-playlist endpoint may not be reachable.** plan.md
   notes Spotify killed top-tracks/recommendations/new-releases for new apps
   (Nov 2024, further cuts Feb 2026). The plan routes around this via Get
   Playlist against an editorial playlist — but editorial playlist access has
-  *also* been restricted for new apps. **Verify with one real request before
+  _also_ been restricted for new apps. **Verify with one real request before
   Slice 5**, not during it. If it's dead, Slice 5 needs a different cassette
   source and that's a plan.md change.
 
 ## 4. Eval history
 
-*(empty — first entry lands after Slice 6)*
+_(empty — first entry lands after Slice 6)_

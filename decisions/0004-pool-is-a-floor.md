@@ -7,7 +7,7 @@
 RAG grounds Claude in the pool; Claude is expected to **reach past it**. The
 pool is a starting point and a fallback, not the menu.
 
-The prompt says *"pick **or refine** from these"* (plan.md §3a) — and "refine"
+The prompt says _"pick **or refine** from these"_ (plan.md §3a) — and "refine"
 is doing real work in that sentence. Suggestions from outside the pool are the
 intended behaviour, not a bug.
 
@@ -19,7 +19,7 @@ verification and the three-way retry split have nothing to do. The part of this
 project that makes it engineering rather than a wrapper would be dead code.
 
 **And 15–20 songs runs out in about three sessions.** plan.md's own example
-vibe — *"something like Gaga but not Gaga"* — is a discovery request that a
+vibe — _"something like Gaga but not Gaga"_ — is a discovery request that a
 fixed pool cannot answer.
 
 ## Rejected — Pixie as a curated mixtape mascot

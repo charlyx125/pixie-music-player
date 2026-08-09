@@ -4,7 +4,7 @@
 
 ## Decision
 
-Slice 1b logs milliseconds from *play command sent* → `player_state_changed` on
+Slice 1b logs milliseconds from _play command sent_ → `player_state_changed` on
 every play. After ~20 plays spread across different times and network
 conditions, the timeout = **slowest observed + headroom**.
 
@@ -29,7 +29,7 @@ dependency's observed p99 rather than a round guess.
 
 Latency here is dominated by local device registration, browser, and wifi — not
 Spotify's load. Spotify already serves hundreds of millions; five more users is
-noise. But the sample is valid *for this machine and connection*, and would
+noise. But the sample is valid _for this machine and connection_, and would
 need re-measuring if the app ever ran on other people's.
 
 ## Rejected

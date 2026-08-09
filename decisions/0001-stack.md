@@ -14,16 +14,16 @@ anyone can read them in devtools. Key custody forces a server.
 
 Split of responsibilities:
 
-| Browser | Server |
-|---|---|
-| UI, cassette list, vibe input | Claude calls |
-| Web Playback SDK (audio) | Spotify Search verification |
-| | Eval script |
+| Browser                       | Server                      |
+| ----------------------------- | --------------------------- |
+| UI, cassette list, vibe input | Claude calls                |
+| Web Playback SDK (audio)      | Spotify Search verification |
+|                               | Eval script                 |
 
 ## Why TypeScript in the browser
 
 Not a preference — a constraint. The Spotify **Web Playback SDK** is browser
-JavaScript and runs nowhere else. Note this applies only to *playback*; the
+JavaScript and runs nowhere else. Note this applies only to _playback_; the
 Spotify **Web API** (Search, playlists) is plain HTTP and any language can call
 it, which is why it lives on the server.
 
