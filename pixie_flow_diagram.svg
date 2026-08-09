@@ -1,0 +1,232 @@
+<svg viewBox="0 0 1500 2350" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="2350" fill="#fdfaf5"/>
+
+  <text x="750" y="45" text-anchor="middle" font-size="26" font-weight="bold" fill="#2d2d2d">Pixie — User &amp; Data Flow</text>
+
+  <!-- START -->
+  <rect x="620" y="70" width="260" height="50" rx="25" fill="#7c5cff" stroke="#5c3fd6" stroke-width="2"/>
+  <text x="750" y="101" text-anchor="middle" font-size="15" fill="white">User opens pixie</text>
+
+  <line x1="750" y1="120" x2="750" y2="150" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560" y="150" width="380" height="50" rx="8" fill="#ffe8b3" stroke="#d9a441" stroke-width="2"/>
+  <text x="750" y="181" text-anchor="middle" font-size="14" fill="#4a3200">Pixie: "What would you like to listen to?"</text>
+
+  <line x1="750" y1="200" x2="750" y2="230" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Branch diamond -->
+  <polygon points="750,230 900,280 750,330 600,280" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="750" y="285" text-anchor="middle" font-size="13" fill="#2d2d2d">User choice</text>
+
+  <!-- Left branch: today's tapes -->
+  <line x1="620" y1="290" x2="330" y2="360" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="470" y="320" text-anchor="middle" font-size="12" fill="#4a4a4a">See today's tapes</text>
+
+  <rect x="150" y="360" width="360" height="55" rx="8" fill="#d6f0ff" stroke="#4390bf" stroke-width="2"/>
+  <text x="330" y="382" text-anchor="middle" font-size="12.5" fill="#0d3a52">Fetch Spotify curated top-hits</text>
+  <text x="330" y="400" text-anchor="middle" font-size="12.5" fill="#0d3a52">playlist (Get Playlist endpoint)</text>
+
+  <!-- Right branch: vibe -->
+  <line x1="880" y1="290" x2="1150" y2="360" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1030" y="320" text-anchor="middle" font-size="12" fill="#4a4a4a">Describe a vibe</text>
+
+  <rect x="990" y="360" width="320" height="50" rx="8" fill="#d6f0ff" stroke="#4390bf" stroke-width="2"/>
+  <text x="1150" y="391" text-anchor="middle" font-size="13" fill="#0d3a52">Send vibe description to Claude</text>
+
+  <line x1="1150" y1="410" x2="1150" y2="440" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <polygon points="1150,440 1290,485 1150,530 1010,485" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="1150" y="480" text-anchor="middle" font-size="12" fill="#2d2d2d">Vibe usable?</text>
+  <text x="1150" y="495" text-anchor="middle" font-size="12" fill="#2d2d2d">by Claude</text>
+
+  <!-- vague path -->
+  <line x1="1010" y1="485" x2="820" y2="485" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="915" y="475" text-anchor="middle" font-size="11" fill="#4a4a4a">vague/nonsense</text>
+
+  <rect x="600" y="460" width="220" height="50" rx="8" fill="#ffe0e0" stroke="#c96a6a" stroke-width="2"/>
+  <text x="710" y="481" text-anchor="middle" font-size="11.5" fill="#5c1f1f">Pixie asks follow-up</text>
+  <text x="710" y="497" text-anchor="middle" font-size="11.5" fill="#5c1f1f">("what do you mean?")</text>
+
+  <line x1="600" y1="485" x2="480" y2="485" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <polygon points="480,460 560,485 480,510 400,485" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="480" y="481" text-anchor="middle" font-size="10.5" fill="#2d2d2d">clarify or</text>
+  <text x="480" y="494" text-anchor="middle" font-size="10.5" fill="#2d2d2d">"surprise me"?</text>
+
+  <line x1="480" y1="460" x2="480" y2="405" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="410" y="430" text-anchor="middle" font-size="10.5" fill="#4a4a4a">clarify</text>
+  <line x1="480" y1="405" x2="1150" y2="405" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="1150" y1="405" x2="1150" y2="411" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="420" y="520" text-anchor="middle" font-size="10.5" fill="#4a4a4a">"surprise me" ↓</text>
+
+  <!-- usable path -->
+  <line x1="1150" y1="530" x2="1150" y2="560" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1230" y="520" text-anchor="middle" font-size="11" fill="#4a4a4a">usable</text>
+
+  <rect x="990" y="560" width="320" height="50" rx="8" fill="#d6f0ff" stroke="#4390bf" stroke-width="2"/>
+  <text x="1150" y="591" text-anchor="middle" font-size="13" fill="#0d3a52">Claude generates 5 candidate songs</text>
+
+  <line x1="1150" y1="610" x2="1150" y2="640" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="940" y="640" width="420" height="55" rx="8" fill="#e3d6ff" stroke="#8a5cf5" stroke-width="2"/>
+  <text x="1150" y="663" text-anchor="middle" font-size="12.5" fill="#3a1f5c">Verify ALL 5 candidates against Spotify</text>
+  <text x="1150" y="680" text-anchor="middle" font-size="12.5" fill="#3a1f5c">Search — IN PARALLEL, not sequential</text>
+
+  <line x1="1150" y1="695" x2="1150" y2="725" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Per-slot outcome box -->
+  <rect x="80" y="725" width="1340" height="330" rx="10" fill="#fff8ec" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="750" y="750" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a5a10">Per-slot outcome (each of the 5 candidates independently)</text>
+
+  <!-- exists yes -->
+  <rect x="1080" y="770" width="300" height="45" rx="8" fill="#dff5e1" stroke="#4a9e5c" stroke-width="2"/>
+  <text x="1230" y="797" text-anchor="middle" font-size="12.5" fill="#1f4a28">Exists &amp; available → add to list</text>
+
+  <!-- exists but region blocked -->
+  <rect x="1080" y="830" width="300" height="55" rx="8" fill="#ffe0e0" stroke="#c96a6a" stroke-width="2"/>
+  <text x="1230" y="853" text-anchor="middle" font-size="12" fill="#5c1f1f">Exists but region-blocked →</text>
+  <text x="1230" y="869" text-anchor="middle" font-size="12" fill="#5c1f1f">tell user, "want another?"</text>
+
+  <!-- not found: user's fault -->
+  <rect x="720" y="770" width="320" height="55" rx="8" fill="#ffe0e0" stroke="#c96a6a" stroke-width="2"/>
+  <text x="880" y="792" text-anchor="middle" font-size="12" fill="#5c1f1f">Not found — user's own vague/</text>
+  <text x="880" y="808" text-anchor="middle" font-size="12" fill="#5c1f1f">unusual ask → retry search once,</text>
+  <text x="880" y="822" text-anchor="middle" font-size="11" fill="#5c1f1f">then "no results, reword?"</text>
+
+  <!-- not found: claude hallucination -->
+  <rect x="720" y="840" width="320" height="55" rx="8" fill="#ffe0e0" stroke="#c96a6a" stroke-width="2"/>
+  <text x="880" y="862" text-anchor="middle" font-size="12" fill="#5c1f1f">Claude hallucinated song → retry</text>
+  <text x="880" y="878" text-anchor="middle" font-size="12" fill="#5c1f1f">Claude once w/ correction → still</text>
+  <text x="880" y="892" text-anchor="middle" font-size="11" fill="#5c1f1f">fails → fallback pool</text>
+
+  <!-- transient error -->
+  <rect x="360" y="770" width="320" height="55" rx="8" fill="#ffe0e0" stroke="#c96a6a" stroke-width="2"/>
+  <text x="520" y="792" text-anchor="middle" font-size="12" fill="#5c1f1f">Claude transient error (timeout/</text>
+  <text x="520" y="808" text-anchor="middle" font-size="12" fill="#5c1f1f">network) → retry same request</text>
+  <text x="520" y="822" text-anchor="middle" font-size="11" fill="#5c1f1f">once → still fails → fallback pool</text>
+
+  <!-- refusal/garbled -->
+  <rect x="360" y="840" width="320" height="55" rx="8" fill="#ffe0e0" stroke="#c96a6a" stroke-width="2"/>
+  <text x="520" y="862" text-anchor="middle" font-size="12" fill="#5c1f1f">Claude refuses / gives gibberish →</text>
+  <text x="520" y="878" text-anchor="middle" font-size="12" fill="#5c1f1f">skip retry (won't help) → straight</text>
+  <text x="520" y="892" text-anchor="middle" font-size="11" fill="#5c1f1f">to fallback pool</text>
+
+  <!-- fallback pool box -->
+  <rect x="120" y="920" width="1260" height="100" rx="8" fill="#f2e6ff" stroke="#8a5cf5" stroke-width="2"/>
+  <text x="750" y="945" text-anchor="middle" font-size="13" font-weight="bold" fill="#3a1f5c">Fallback pool (backstop — a slot never comes back truly empty)</text>
+  <text x="750" y="965" text-anchor="middle" font-size="12" fill="#3a1f5c">~100 pre-verified Spotify URIs, tagged by vibe/mood — pick random match (or first if one)</text>
+  <text x="750" y="983" text-anchor="middle" font-size="12" fill="#3a1f5c">No re-verification needed (already known-good)</text>
+  <text x="750" y="1004" text-anchor="middle" font-size="12" font-style="italic" fill="#3a1f5c">Disclosed to user: "I've added some from my own repertoire too"</text>
+
+  <line x1="750" y1="1020" x2="750" y2="1055" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Merge point -->
+  <rect x="560" y="1055" width="380" height="45" rx="8" fill="#ffe8b3" stroke="#d9a441" stroke-width="2"/>
+  <text x="750" y="1082" text-anchor="middle" font-size="13" fill="#4a3200">Show 5 cassettes to user</text>
+
+  <!-- also merge from "today's tapes" branch -->
+  <line x1="330" y1="415" x2="330" y2="1077" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="330" y1="1077" x2="560" y2="1077" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="750" y1="1100" x2="750" y2="1130" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="620" y="1130" width="260" height="45" rx="8" fill="#d6f0ff" stroke="#4390bf" stroke-width="2"/>
+  <text x="750" y="1157" text-anchor="middle" font-size="13" fill="#0d3a52">User selects a song</text>
+
+  <line x1="750" y1="1175" x2="750" y2="1205" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="600" y="1205" width="300" height="45" rx="8" fill="#d6f0ff" stroke="#4390bf" stroke-width="2"/>
+  <text x="750" y="1232" text-anchor="middle" font-size="12.5" fill="#0d3a52">Send play command via Web Playback SDK</text>
+
+  <line x1="750" y1="1250" x2="750" y2="1280" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="600" y="1280" width="300" height="45" rx="8" fill="#ffe8b3" stroke="#d9a441" stroke-width="2"/>
+  <text x="750" y="1307" text-anchor="middle" font-size="12.5" fill="#4a3200">Pixie shows cute wait animation</text>
+
+  <line x1="750" y1="1325" x2="750" y2="1355" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- dual-source confirm box -->
+  <rect x="480" y="1355" width="540" height="90" rx="8" fill="#e3d6ff" stroke="#8a5cf5" stroke-width="2"/>
+  <text x="750" y="1380" text-anchor="middle" font-size="13" font-weight="bold" fill="#3a1f5c">Confirm playback — 2 sources, not 1</text>
+  <text x="750" y="1400" text-anchor="middle" font-size="12" fill="#3a1f5c">1) Listen for player_state_changed event (push)</text>
+  <text x="750" y="1418" text-anchor="middle" font-size="12" fill="#3a1f5c">2) If no event by timeout, manually poll playback state once</text>
+  <text x="750" y="1435" text-anchor="middle" font-size="11.5" font-style="italic" fill="#3a1f5c">Real failure only if BOTH come back empty</text>
+
+  <line x1="750" y1="1445" x2="750" y2="1475" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <polygon points="750,1475 900,1520 750,1565 600,1520" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="750" y="1525" text-anchor="middle" font-size="13" fill="#2d2d2d">Playing?</text>
+
+  <!-- yes -->
+  <line x1="900" y1="1520" x2="1100" y2="1520" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1000" y="1510" text-anchor="middle" font-size="11" fill="#4a4a4a">yes</text>
+
+  <rect x="1100" y="1495" width="260" height="50" rx="25" fill="#4a9e5c" stroke="#2f6b3c" stroke-width="2"/>
+  <text x="1230" y="1526" text-anchor="middle" font-size="13" fill="white">Pixie: "Enjoy!"</text>
+
+  <!-- no -->
+  <line x1="750" y1="1565" x2="750" y2="1600" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="800" y="1590" text-anchor="middle" font-size="11" fill="#4a4a4a">no (1st failure)</text>
+
+  <rect x="490" y="1600" width="520" height="80" rx="8" fill="#ffe0e0" stroke="#c96a6a" stroke-width="2"/>
+  <text x="750" y="1625" text-anchor="middle" font-size="12.5" fill="#5c1f1f">Auto-diagnose: token expired? device inactive?</text>
+  <text x="750" y="1642" text-anchor="middle" font-size="12.5" fill="#5c1f1f">SDK disconnected? — fix whichever it is</text>
+  <text x="750" y="1662" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5c1f1f">Auto-retry once</text>
+
+  <line x1="750" y1="1680" x2="750" y2="1710" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <polygon points="750,1710 900,1755 750,1800 600,1755" fill="#ffffff" stroke="#4a4a4a" stroke-width="2"/>
+  <text x="750" y="1760" text-anchor="middle" font-size="12" fill="#2d2d2d">Now playing?</text>
+
+  <line x1="900" y1="1755" x2="1230" y2="1755" stroke="#4a4a4a" stroke-width="2"/>
+  <line x1="1230" y1="1755" x2="1230" y2="1545" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1060" y="1745" text-anchor="middle" font-size="11" fill="#4a4a4a">yes → Enjoy!</text>
+
+  <line x1="750" y1="1800" x2="750" y2="1830" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="810" y="1820" text-anchor="middle" font-size="11" fill="#4a4a4a">no (2nd failure)</text>
+
+  <rect x="560" y="1830" width="380" height="55" rx="8" fill="#ffd6d6" stroke="#c96a6a" stroke-width="2.5"/>
+  <text x="750" y="1853" text-anchor="middle" font-size="12.5" fill="#5c1f1f">Hand control to user:</text>
+  <text x="750" y="1871" text-anchor="middle" font-size="12.5" fill="#5c1f1f">"try again, or pick something else?"</text>
+
+  <!-- Side notes: rate limit + proactive refresh -->
+  <rect x="80" y="1950" width="660" height="130" rx="8" fill="#f0f0f0" stroke="#999" stroke-width="1.5"/>
+  <text x="410" y="1975" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Cross-cutting: Rate limits</text>
+  <text x="410" y="1997" text-anchor="middle" font-size="12" fill="#333">Self-imposed cap ~10 req/min (Claude + Spotify)</text>
+  <text x="410" y="2016" text-anchor="middle" font-size="12" fill="#333">If 429 anyway → exponential backoff</text>
+  <text x="410" y="2035" text-anchor="middle" font-size="12" fill="#333">(1s → 2s → 4s → 8s), capped attempts (~4-5)</text>
+  <text x="410" y="2054" text-anchor="middle" font-size="12" fill="#333">then pixie: "tired, come back in a few"</text>
+  <text x="410" y="2073" text-anchor="middle" font-size="11" font-style="italic" fill="#666">Applies wherever Claude/Spotify calls happen above</text>
+
+  <rect x="760" y="1950" width="660" height="130" rx="8" fill="#f0f0f0" stroke="#999" stroke-width="1.5"/>
+  <text x="1090" y="1975" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Cross-cutting: Token health</text>
+  <text x="1090" y="1997" text-anchor="middle" font-size="12" fill="#333">OAuth token refreshed proactively —</text>
+  <text x="1090" y="2016" text-anchor="middle" font-size="12" fill="#333">before it expires, not after a failed call</text>
+  <text x="1090" y="2035" text-anchor="middle" font-size="12" fill="#333">Removes one whole failure category from</text>
+  <text x="1090" y="2054" text-anchor="middle" font-size="12" fill="#333">the playback-timeout diagnosis above</text>
+
+  <!-- Legend -->
+  <rect x="80" y="2110" width="18" height="18" fill="#d6f0ff" stroke="#4390bf"/>
+  <text x="105" y="2124" font-size="12" fill="#333">API call / core step</text>
+
+  <rect x="280" y="2110" width="18" height="18" fill="#ffe8b3" stroke="#d9a441"/>
+  <text x="305" y="2124" font-size="12" fill="#333">Pixie speaks / UI state</text>
+
+  <rect x="500" y="2110" width="18" height="18" fill="#e3d6ff" stroke="#8a5cf5"/>
+  <text x="525" y="2124" font-size="12" fill="#333">Reliability layer (verification / dual-source)</text>
+
+  <rect x="850" y="2110" width="18" height="18" fill="#ffe0e0" stroke="#c96a6a"/>
+  <text x="875" y="2124" font-size="12" fill="#333">Failure / edge case handling</text>
+
+  <rect x="1120" y="2110" width="18" height="18" fill="#dff5e1" stroke="#4a9e5c"/>
+  <text x="1145" y="2124" font-size="12" fill="#333">Success path</text>
+
+  <text x="750" y="2180" text-anchor="middle" font-size="11.5" fill="#888">Reflects all decisions confirmed in the pixie planning session — see pixie_plan.md §4 for full detail</text>
+</svg>
